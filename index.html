@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PulseType — a beautiful typing speed test. Measure your WPM, accuracy, and consistency in style.">
+  <title>PulseType — Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app" id="app">
+    <header class="site-header">
+      <div class="brand" aria-label="PulseType home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 9h18M7 16h12M7 23h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24.5" cy="22.5" r="3.5" fill="currentColor" class="brand-dot"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          <span class="brand-pulse">pulse</span><span class="brand-type">type</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="best-badge" id="bestBadge" title="Your personal best">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l2.9 5.88 6.5.94-4.7 4.58 1.1 6.47L12 16.9 6.2 19.87l1.1-6.47L2.6 8.82l6.5-.94L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="best-label">Best</span>
+          <span class="best-value" id="bestValue">—</span>
+          <span class="best-unit">wpm</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2.5 12H5M19 12h2.5M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a7 7 0 1 0 11.5 11.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="intro">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">find your flow</span>
+        </p>
+        <h1 class="headline">Type at the speed of <span class="headline-accent">thought.</span></h1>
+        <p class="subhead">A calm space to measure your typing speed, accuracy, and rhythm.</p>
+      </div>
+
+      <section class="controls" aria-label="Test settings">
+        <div class="control-group">
+          <span class="control-label">mode</span>
+          <div class="segmented" id="modeGroup" role="radiogroup" aria-label="Test mode">
+            <button class="seg-btn active" role="radio" aria-checked="true" data-mode="time">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              time
+            </button>
+            <button class="seg-btn" role="radio" aria-checked="false" data-mode="words">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              words
+            </button>
+            <button class="seg-btn" role="radio" aria-checked="false" data-mode="quote">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h4v4l-2 4H7l2-4H7V7zm8 0h4v4l-2 4h-2l2-4h-2V7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              quote
+            </button>
+          </div>
+        </div>
+
+        <div class="control-divider" aria-hidden="true"></div>
+
+        <div class="control-group" id="amountGroupWrap">
+          <span class="control-label" id="amountLabel">seconds</span>
+          <div class="segmented" id="amountGroup" role="radiogroup" aria-label="Test length">
+            <button class="seg-btn" role="radio" aria-checked="false" data-amount="15">15</button>
+            <button class="seg-btn active" role="radio" aria-checked="true" data-amount="30">30</button>
+            <button class="seg-btn" role="radio" aria-checked="false" data-amount="60">60</button>
+            <button class="seg-btn" role="radio" aria-checked="false" data-amount="120">120</button>
+          </div>
+        </div>
+
+        <div class="control-divider" aria-hidden="true"></div>
+
+        <div class="control-group">
+          <span class="control-label">include</span>
+          <div class="toggles">
+            <button class="toggle-btn" id="punctuationToggle" aria-pressed="false" data-toggle="punctuation">
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              punctuation
+            </button>
+            <button class="toggle-btn" id="numbersToggle" aria-pressed="false" data-toggle="numbers">
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              numbers
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="test-card" aria-label="Typing test">
+        <div class="live-stats" aria-label="Live statistics">
+          <div class="stat">
+            <span class="stat-value" id="liveWpm">0</span>
+            <span class="stat-label">wpm</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="liveAcc">100</span>
+            <span class="stat-label">% accuracy</span>
+          </div>
+          <div class="stat stat-timer">
+            <span class="stat-value" id="liveTimer">30</span>
+            <span class="stat-label" id="timerLabel">seconds</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="typing-area" id="typingArea">
+          <div class="words-wrapper" id="wordsWrapper">
+            <div class="words" id="words" aria-label="Text to type"></div>
+          </div>
+          <div class="focus-overlay" id="focusOverlay">
+            <div class="focus-overlay-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M7 7l-2-2M17 7l2-2M7 17l-2 2M17 17l2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span>Click here or press any key to focus</span>
+            </div>
+          </div>
+          <input
+            type="text"
+            id="typingInput"
+            class="typing-input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Type the words shown above"
+            data-gramm="false"
+            data-gramm_editor="false"
+            data-enable-grammarly="false"
+          >
+        </div>
+
+        <div class="test-footer">
+          <p class="hint">
+            <kbd>tab</kbd>
+            <span>+</span>
+            <kbd>enter</kbd>
+            <span class="hint-text">restart test</span>
+          </p>
+          <button class="restart-btn" id="restartBtn" aria-label="Restart test" title="Restart test">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>restart</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="results hidden" id="results" aria-label="Test results" aria-live="polite">
+        <div class="results-header">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">test complete</span>
+          </p>
+          <div class="results-hero">
+            <div class="results-hero-main">
+              <span class="results-wpm" id="resultWpm">0</span>
+              <span class="results-wpm-label">wpm</span>
+            </div>
+            <p class="results-verdict" id="resultVerdict">Nice run.</p>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-card-label">Raw WPM</span>
+            <span class="result-card-value" id="resultRaw">0</span>
+          </div>
+          <div class="result-card">
+            <span class="result-card-label">Accuracy</span>
+            <span class="result-card-value" id="resultAcc">0%</span>
+          </div>
+          <div class="result-card">
+            <span class="result-card-label">Characters</span>
+            <span class="result-card-value" id="resultChars">0/0/0/0</span>
+            <span class="result-card-sub">correct / incorrect / extra / missed</span>
+          </div>
+          <div class="result-card">
+            <span class="result-card-label">Consistency</span>
+            <span class="result-card-value" id="resultConsistency">0%</span>
+          </div>
+          <div class="result-card">
+            <span class="result-card-label">Time</span>
+            <span class="result-card-value" id="resultTime">0s</span>
+          </div>
+          <div class="result-card">
+            <span class="result-card-label">Mode</span>
+            <span class="result-card-value result-card-value-small" id="resultMode">time 30</span>
+          </div>
+        </div>
+
+        <div class="results-chart-wrap">
+          <div class="results-chart-header">
+            <span class="result-card-label">Speed over time</span>
+            <span class="chart-legend">
+              <span class="legend-dot"></span> wpm
+            </span>
+          </div>
+          <div class="chart-container">
+            <canvas id="wpmChart" height="180" aria-label="WPM over time chart" role="img"></canvas>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button class="primary-btn" id="nextTestBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            next test
+          </button>
+          <p class="hint hint-centered">
+            <kbd>tab</kbd>
+            <span>+</span>
+            <kbd>enter</kbd>
+            <span class="hint-text">restart</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-left">
+        <span class="footer-key">tip</span>
+        <span>just start typing — the test begins on your first keystroke</span>
+      </p>
+      <p class="footer-right">made with care for people who love to type</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
