@@ -464,36 +464,31 @@
   }
 
   function syncWordsOffset(immediate) {
-    // Keep the active word on the first or second visible line by translating the words container.
+    // Keep the active word visible by translating the words container.
     const activeWord = state.wordEls[state.currentWordIndex];
     if (!activeWord) {
       wordsEl.style.transform = 'translateY(0px)';
       return;
     }
 
-    // Determine line height and target line
-    const firstWord = state.wordEls[0];
-    if (!firstWord) return;
-
     const lineHeight = parseFloat(getComputedStyle(wordsEl).lineHeight) || 50;
     const containerTop = wordsWrapper.getBoundingClientRect().top;
     const wordTop = activeWord.getBoundingClientRect().top;
     const currentOffset = getCurrentTranslateY();
-    const relativeTop = (wordTop - containerTop) - currentOffset;
+    const visualTop = wordTop - containerTop;
 
-    // We want the active line to be the first line (or second if it just wrapped).
-    // When relativeTop is >= lineHeight * 1.5 (i.e., we're on the 3rd+ line), shift up.
+    // Scroll when the active line moves past the second visible line, or above the view.
     let targetOffset = currentOffset;
-    if (relativeTop > lineHeight * 1.2) {
-      // Move so that this word's line becomes the first visible line
-      targetOffset = currentOffset - (relativeTop - 4);
-    } else if (relativeTop < -2) {
-      // Scrolled too far up (e.g. after backspace across lines) - bring it back
-      targetOffset = currentOffset - (relativeTop - 4);
+    if (visualTop > lineHeight * 1.75) {
+      targetOffset = currentOffset - (visualTop - (lineHeight + 4));
+    } else if (visualTop < -2) {
+      targetOffset = currentOffset - (visualTop - 4);
     }
 
-    // Clamp: never scroll below 0
+    // Clamp: never scroll below 0 or past content bottom
     if (targetOffset > 0) targetOffset = 0;
+    const minOffset = Math.min(0, wordsWrapper.clientHeight - wordsEl.scrollHeight - 4);
+    if (targetOffset < minOffset) targetOffset = minOffset;
 
     if (immediate) {
       wordsEl.style.transition = 'none';
